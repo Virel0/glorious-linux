@@ -108,7 +108,8 @@ fn lighting_reports(l: &Lighting, profile: u8, layer: u8) -> [Vec<u8>; 3] {
 /// Profile and layer from the reply to request 0x81; the firmware has used a few layouts.
 fn parse_profile_layer(reply: &[u8]) -> Option<(u8, u8)> {
     let ok = |p: u8, l: u8| (1..=3).contains(&p) && (1..=3).contains(&l);
-    [(1, 2), (2, 3), (8, 9)].into_iter().map(|(a, b)| (reply[a], reply[b])).find(|&(p, l)| ok(p, l))
+    let pair = |(a, b): (usize, usize)| Some((*reply.get(a)?, *reply.get(b)?));
+    [(1, 2), (2, 3), (8, 9)].into_iter().filter_map(pair).find(|&(p, l)| ok(p, l))
 }
 
 struct Keyboard {
@@ -214,5 +215,12 @@ mod tests {
         reply[3] = 2;
         assert_eq!(parse_profile_layer(&reply), Some((3, 2)));
         assert_eq!(parse_profile_layer(&vec![0u8; LEN]), None);
+    }
+
+    #[test]
+    fn a_short_reply_gives_no_profile_instead_of_a_panic() {
+        assert_eq!(parse_profile_layer(&[]), None);
+        assert_eq!(parse_profile_layer(&[REPORT_ID, 0x81]), None);
+        assert_eq!(parse_profile_layer(&[REPORT_ID, 0x81, 2, 1]), Some((2, 1)));
     }
 }
