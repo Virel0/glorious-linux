@@ -22,6 +22,7 @@ the interfaces the app uses:
 | V3 wireless receiver | interface 0 (vendor settings) | mouse settings and firmware commands |
 | Model D3 / O3 on USB | interface 0 (vendor settings) | settings and the firmware-update command |
 | GMMK 3 HE 75% | interface 2 (vendor settings) | keyboard settings |
+| GMMK Pro (stock firmware) | interface 2 (vendor lighting) | keyboard lighting |
 | Mouse / receiver bootloaders | serial port, GD32 DFU | firmware updates |
 
 HID interfaces that carry typing - the keyboard's own key reports, and the receiver's and the
