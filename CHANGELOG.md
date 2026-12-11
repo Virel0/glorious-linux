@@ -6,22 +6,18 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-11
+
 ### Added
 - GMMK Pro (stock firmware, `320f:5044`) lighting from the command line: `glorious gmmk-pro
   lighting <effect> --color --brightness --speed` for all 19 effects, and `gmmk-pro info`. Most
   animated effects also run in a single chosen colour. The udev rule opens only its lighting
-  interface. Report layout from Open-Glorious-Core (MIT).
+  interface, and only on stock firmware: boards flashed with QMK share the USB ID and are left
+  alone. Report layout from Open-Glorious-Core (MIT).
 - Releases can be rebuilt for an existing tag from the Actions tab, and are GPG-signed (`.asc`)
   once a signing key is added as a repo secret.
 - README privacy section: what the app sends over the network and what it stores.
 - Feature-request issue form.
-
-### Fixed
-- Model O3 Wireless used the Model O3 *Wired* USB IDs (`a310`, bootloader `a311`), so the O3
-  Wireless wasn't found on its cable and a firmware update would wait for the wrong bootloader.
-  It now uses `a312` and bootloader `a313`, as in Glorious CORE 2.1.23's device table; the udev
-  rule follows. Tested on an O3 Wireless: settings, lighting, battery and a 1.0.1 -> 1.3.3 mouse
-  firmware update over the cable.
 
 ### Changed
 - Keymap: mouse-button codes read "Mouse Left", "Mouse Right"... in title case like the other keys.
@@ -32,6 +28,17 @@ All notable changes to this project are documented here. The format is based on
   uploads them.
 - CI also rejects banned dependencies (aws-lc-rs, OpenSSL), reports file and function sizes, and
   clippy enforces the 100-line function limit and no `unwrap` outside tests.
+
+### Fixed
+- Model O3 Wireless used the Model O3 *Wired* USB IDs (`a310`, bootloader `a311`), so the O3
+  Wireless wasn't found on its cable and a firmware update would wait for the wrong bootloader.
+  It now uses `a312` and bootloader `a313`, as in Glorious CORE 2.1.23's device table; the udev
+  rule follows. Tested on an O3 Wireless: settings, lighting, battery and a 1.0.1 -> 1.3.3 mouse
+  firmware update over the cable.
+
+### Security
+- Updated `serde_json` to 1.0.157 (RUSTSEC-2026-0649/0650/0659). It parses the firmware manifest
+  and the settings file.
 
 ## [0.5.1] - 2026-10-24
 
@@ -114,7 +121,8 @@ Never tagged; these changes first shipped in 0.5.0.
 ### Added
 - First release: Model D3 settings and firmware check (GUI + CLI).
 
-[Unreleased]: https://github.com/Virel0/glorious-linux/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/Virel0/glorious-linux/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/Virel0/glorious-linux/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/Virel0/glorious-linux/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/Virel0/glorious-linux/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Virel0/glorious-linux/compare/v0.3.0...v0.4.0
